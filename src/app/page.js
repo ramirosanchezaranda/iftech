@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import styles from './page.module.css';
 import ParticleComponent from './ParticleComponent';
+import ContactForm from './ContactForm';
 
 export default function Home() {
   return (
@@ -14,7 +15,7 @@ export default function Home() {
           <a href="#services" className={styles.navLink}>Servicios</a>
           <a href="#projects" className={styles.navLink}>Proyectos</a>
           <a href="#contact" className={styles.navLink}>Contacto</a>
-          <a href="#" className={styles.buttonLink}>Discuss →</a>
+          <a href="#contact" className={styles.buttonLink}>Hablemos →</a>
         </nav>
       </header>
 
@@ -31,7 +32,7 @@ export default function Home() {
               <div className={styles.heroImage1}>
                 <Image 
                   src="/laptop-working.jpg" 
-                  alt="Person working on laptop" 
+                  alt="Persona trabajando en una notebook" 
                   fill
                   style={{ objectFit: 'cover' }}
                 />
@@ -49,14 +50,14 @@ export default function Home() {
               <div className={styles.heroImage2}>
                 <Image 
                   src="/architecture.jpg" 
-                  alt="Modern architecture" 
+                  alt="Edificio moderno" 
                   fill
                   style={{ objectFit: 'cover' }}
                 />
                 <div className={styles.heroImageText}>
                   <p>cómo te ayudamos</p>
                   <p>el orden es la clave para conseguir el futuro que deseas y lograr las metas que anhelas.</p>
-                  <p>descubre cómo →</p>
+                  <p><a href="#services">descubre cómo →</a></p>
                 </div>
               </div>
             </div>
@@ -64,19 +65,18 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section className={styles.aboutSection}>
+        <section className={styles.aboutSection} id="about">
           <h2 className={styles.sectionTitle}>Nosotros</h2>
           <div className={styles.statsGrid}>
             <div className={styles.statCard}>
               <h3 className={styles.statNumber}>x2</h3>
               <p className={styles.statText}>la tasa de conversión</p>
-              <button className={styles.plusButton}>+</button>
             </div>
             <div className={styles.statImageCard}>
               <div className={styles.phoneImage}>
                 <Image 
                   src="/phone-stats.jpg" 
-                  alt="Phone with statistics" 
+                  alt="Celular con estadísticas" 
                   fill
                   style={{ objectFit: 'cover' }}
                 />
@@ -85,7 +85,6 @@ export default function Home() {
             <div className={styles.statCard}>
               <h3 className={styles.statNumber}>50%</h3>
               <p className={styles.statText}>clientes que solicitan productos</p>
-              <button className={styles.plusButton}>+</button>
             </div>
             <div className={styles.aboutTextCard}>
               <p>Planificamos un análisis exhaustivo de nuestros competidores y audiencia objetivo para determinar que materiales y estrategias de diseño de organización selectiva y efectiva se requieren para producir nuestro servicio en base a tu negocio o necesidad organizativa.</p>
@@ -93,13 +92,12 @@ export default function Home() {
             <div className={styles.statCard}>
               <h3 className={styles.statNumber}>90%</h3>
               <p className={styles.statText}>clientes que regresan al comprar de nuevo</p>
-              <button className={styles.plusButton}>+</button>
             </div>
             <div className={styles.statImageCard}>
               <div className={styles.phoneImage}>
                 <Image 
                   src="/phone-app.jpg" 
-                  alt="Phone app interface" 
+                  alt="Pantalla de una app en el celular" 
                   fill
                   style={{ objectFit: 'cover' }}
                 />
@@ -144,7 +142,7 @@ export default function Home() {
 
         {/* Latest Projects Section */}
         <section className={styles.projectsSection} id="projects">
-          <h2 className={styles.sectionTitle}>Latest Projects</h2>
+          <h2 className={styles.sectionTitle}>Últimos proyectos</h2>
           <div className={styles.projectsGrid}>
             <div className={styles.projectCard}>
               <div className={styles.projectImage}>
@@ -159,13 +157,12 @@ export default function Home() {
                 <h3 className={styles.projectTitle}>RAK Ceramics</h3>
                 <p className={styles.projectDesc}>Planificación y seguimiento de tareas en equipos de trabajo, asignación de responsables y control de plazos.</p>
               </div>
-              <button className={styles.viewProjectButton}>+</button>
             </div>
             <div className={styles.projectCard}>
               <div className={styles.projectImage}>
                 <Image 
                   src="/flower-shop.jpg" 
-                  alt="Flower Shop" 
+                  alt="Florería" 
                   fill
                   style={{ objectFit: 'cover' }}
                 />
@@ -174,7 +171,6 @@ export default function Home() {
                 <h3 className={styles.projectTitle}>E-Side</h3>
                 <p className={styles.projectDesc}>Creación de listas de tareas diarias, recordatorios y planificación de objetivos a corto y largo plazo.</p>
               </div>
-              <button className={styles.viewProjectButton}>+</button>
             </div>
             <div className={styles.projectCard}>
               <div className={styles.projectImage}>
@@ -186,16 +182,15 @@ export default function Home() {
                 />
               </div>
               <div className={styles.projectInfo}>
-                <h3 className={styles.projectTitle}>Level Construtor</h3>
+                <h3 className={styles.projectTitle}>Level Constructor</h3>
                 <p className={styles.projectDesc}>Coordinación de eventos, asignación de responsabilidades y control de logística en tiempo real.</p>
               </div>
-              <button className={styles.viewProjectButton}>+</button>
             </div>
             <div className={styles.projectCard}>
               <div className={styles.projectImage}>
                 <Image 
                   src="/minimalist.jpg" 
-                  alt="Web site for minimalist" 
+                  alt="Sitio web minimalista" 
                   fill
                   style={{ objectFit: 'cover' }}
                 />
@@ -206,28 +201,12 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className={styles.seeMoreContainer}>
-            <button className={styles.seeMoreButton}>más proyectos →</button>
-          </div>
         </section>
         
         {/* Contact Section */}
         <section className={styles.contactSection} id="contact">
           <h2 className={styles.contactTitle}>Contactanos</h2>
-          <div className={styles.contactForm}>
-            <div className={styles.formGroup}>
-              <label htmlFor="name">Nombre*</label>
-              <input type="text" id="name" className={styles.formInput} required />
-            </div>
-            <div className={styles.formGroup}>
-              <label htmlFor="phone">Teléfono*</label>
-              <input type="tel" id="phone" className={styles.formInput} required />
-              <small className={styles.formDisclaimer}>Al proporcionar tu información, aceptas recibir actualizaciones y promociones de nosotros.</small>
-            </div>
-            <div className={styles.formSubmit}>
-              <button type="submit" className={styles.submitButton}>Enviar →</button>
-            </div>
-          </div>
+          <ContactForm />
         </section>
       </main>
       
@@ -238,12 +217,6 @@ export default function Home() {
             <div className={styles.footerNav}>
               <a href="#about">Nosotros</a>
               <a href="#services">Servicios</a>
-            </div>
-            <div className={styles.footerSocial}>
-              <a href="#">Instagram</a>
-              <a href="#">Pinterest</a>
-              <a href="#">Dribble</a>
-              <a href="#">Behance</a>
             </div>
             <div className={styles.footerNav}>
               <a href="#projects">Proyectos</a>
